@@ -4,7 +4,7 @@ Courier Design
 Why
 ===
 
-We believe Courier will streamline software development for development teams where REST endpoints written in Scala are consumed by multiple client languages.
+Improve software development for development teams where REST endpoints written in Scala are consumed by multiple client languages, by introducing a schema language and generating Scala data bindings from them.
 
 Say you've got developers writing web, iOS and Android clients using a shared set of REST APIs. To stay productive, the client developers need to have a clear understanding of the REST request/response data structure for all the REST endpoints provided to them. Scala already provides a number of high quality libraries for serializing/deserializing JSON, but not all client developers (for web, Android and iOS) are fluent in Scala, so it is not reasonable to expect them to read the Scala source code to figure out the exact structure of request and response data, and manually documenting the structure of data for all REST endpoints is tedious and error prone.
 
