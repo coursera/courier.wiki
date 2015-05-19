@@ -24,7 +24,7 @@ Our criteria for a schema language:
 * Supports optional types and defaults
 * Includes primitive types for all JSON types, and, ideally, distinguishes between floating point numeric types and integer types
 * Allows validation rules to be included in the schema
-* Compostability. Type declarations can be written in multiple files that reference each other.
+* Composability. Type declarations can be written in multiple files that reference each other.
 
 Code generator
 ==============
