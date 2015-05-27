@@ -33,12 +33,12 @@ Write a code generator for Scala that generates a Scala class for each Pegasus s
 
 With only a few minor modifications, we can reuse the existing rest.li-sbt-plugin, that is already able to generate Java files for Pegasus schemas. We can simply swap in a different code generator implementation.
 
-To generate Scala code, we'll use Treehugger. It appears to be the most mature general purpose code generator available for Scala.
+To generate Scala code, we'll use Twirl, the same string template generator used by the Play! Framework.
 
 Generator alternatives considered:
 
+* Treehugger: A DSL based Scala code generator. We almost used this generator, it is able to produce correctly tabbed and escaped code. Unfortunately, the DSL has a bit of a learning curve and we want to make it as easy as possible for engineers to read through the code generator source and understand how it works and, if needed, make changes to it.
 * Scala Macros: Macros are designed for to generate Scala expression trees from Scala expression trees and are not a good fit for JSON based schema language to Scala source generation.
-* Templating language (e.g. ScalaTemplates): Templating languages can be used to generate source, but require that the author of the templates make sure all the generated code is correctly styled and tabbed, do not automatically escape language keywords, and do not provide any type safety for the structural rules of Scala language to prevent generation of code that will not compile.
 * Write our own: This is not a viable option. This is simply too large of a detour for us at this point in time.
 
 Structure of the Generated Code
