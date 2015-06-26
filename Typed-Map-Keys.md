@@ -1,0 +1,84 @@
+Typed Map Keys
+==============
+
+All pegasus maps are string keyed, and the Java bindings for Pegasus all extend `Map<String, V>`. Courier also generates string keyed map bindings, e.g. `Map[String, V]`.
+
+We would like to improve Courier to support typed map keys, e.g. `Map[Int, Boolean]` or `Map[UserId, User]`.
+
+Our goals are:
+
+* Allow any pegasus type can to used as a map key.  While we consider primitive types, records and enums to be the most useful, we will support maps, arrays and unions as well.
+* The generated classes will named like `<Key>To<Value>Map`, except string keyed maps, which will continue to be named like `<Value>Map`.
+
+A simple example:
+
+Pegasus array definition:
+```json
+{ "type": "array", "keys": "int", "values": "boolean" }
+```
+
+Courier generated class:
+```scala
+class IntToBooleanMap extends Map[Int, Boolean]
+```
+
+Example JSON data
+```
+{ "1": true, "2": false }
+```
+
+The "keys" field
+----------------
+
+The "keys" field in a pegasus array definition is new field being introduced by Courier. It is not part of Avro of Pegasus schemas and the Java binding generator (or any other pegasus data binding generator for that matter) will simply ignore it.
+
+For example:
+
+```json
+{ "type": "array", "keys": "int", "values": "boolean" }
+```
+
+Will be interpreted by Avro and Pegasus as:
+
+```json
+{ "type": "array", "values": "boolean" }
+```
+
+Compatibility with string keys
+------------------------------
+
+To retain compatibility with the existing Avro and Pegasus data representation, all typed map keys will be represented as a string in data.
+
+Keys will be serialized to strings using `InlineStringCodec`.  For example, if a map is defined as:
+
+```json
+{ "type": "array", "keys": "CourseSessionId", "values": "boolean" }
+```
+
+and a `CourseSessionId` serializes to json as:
+
+```json
+{
+  "courseId": 1,
+  "sessionId": 1000
+}
+```
+
+Then a `CourseSessionId` keyed map would serialize to json as:
+
+```json
+{
+  "(courseId~1,sessionId~1000)": true
+}
+```
+
+Where `(courseId~1,sessionId~1000)` is the `InlineStringCodec` serialization of the `CourseSessionId`.
+
+
+Predef
+------
+
+All possible map types for primitive types will be generated in Predef.  There are seven primitive types so in theory we will need to 49 predef maps. If we want we can be a bit selective and not generate predef maps keyed, for example, by the bytes type.  But given that the set of primitive types is well defined and unlikely to change, we may just generate all 49 and be done with it.
+
+
+
