@@ -8,7 +8,7 @@ We would like to improve Courier to support typed map keys, e.g. `Map[Int, Boole
 Our goals are:
 
 * Allow any pegasus type can to used as a map key.  While we consider primitive types, records and enums to be the most useful, we will support maps, arrays and unions as well.
-* The generated classes will named like `<Key>To<Value>Map`, except string keyed maps, which will continue to be named like `<Value>Map`.
+* The generated classes will named like `<Key>To<Value>Map`, except string keyed maps, which will continue to be named like `<Value>Map` for backward compatibility reasons.
 
 A simple example:
 
