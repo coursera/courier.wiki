@@ -74,11 +74,19 @@ Then a `CourseSessionId` keyed map would serialize to json as:
 
 Where `(courseId~1,sessionId~1000)` is the `InlineStringCodec` serialization of the `CourseSessionId`.
 
+Limitations
+-----------
+
+Data written using the Avro and Pegasus representations of the schemas may contain arbitrary strings that might be incompatible with the generated Courier bindings since the generated Courier bindings will expect the string to contain data that can be deseriallized by `InlineStringCodec` to a specific type.
+
+While in theory this introduce as a new problem, in practice, it's has existed all along. When using string keyed maps, it is common for readers to expect the keys to be of a particular format (e.g. an int) and for them to fail if the key is not of that format.
 
 Predef
 ------
 
 All possible map types for primitive types will be generated in Predef.  There are seven primitive types so in theory we will need to 49 predef maps. If we want we can be a bit selective and not generate predef maps keyed, for example, by the bytes type.  But given that the set of primitive types is well defined and unlikely to change, we may just generate all 49 and be done with it.
 
+Validation
+----------
 
-
+We will upgrade our validation systems to be aware of string key types.  They will return appropriate validation errors for malformed keys.
