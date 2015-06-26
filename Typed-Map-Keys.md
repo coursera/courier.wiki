@@ -77,9 +77,17 @@ Where `(courseId~1,sessionId~1000)` is the `InlineStringCodec` serialization of 
 Limitations
 -----------
 
-Data written using the Avro and Pegasus representations of the schemas may contain arbitrary strings that might be incompatible with the generated Courier bindings since the generated Courier bindings will expect the string to contain data that can be deseriallized by `InlineStringCodec` to a specific type.
+Data written using the Avro and Pegasus representations of the schemas may contain strings incompatible with the generated Courier bindings since the generated Courier bindings will expect the string to contain data that can be deseriallized by `InlineStringCodec` to a specific type.
 
-This is not a new problem, it has existed all along. When using string keyed maps, it is common for readers to expect the keys to be of a particular format (e.g. an int) and for them to fail or reject the data if the key is not deserializable to the expected format. The addition of the "keys" field simply formalizes this expectation that readers and writers already have and provides a uniform way of expressing the expectation.
+For example, even if a map is keyed by "int" a Java Pegasus generator might write:
+
+```json
+{ "newKey": "value" }
+``
+
+Because it is not aware that map keys are suppose to be ints.
+
+This is not a new problem, it has existed all along. When using string keyed maps, it is common for readers and writers to tread the string as "dynamically typed".  A reader might expect the keys to be of a particular format (e.g. an int) and for them to fail or reject the data if the key is not deserializable to the expected format. The addition of the "keys" field simply formalizes this expectation that readers and writers already have and provides a uniform way of expressing the expectation.
 
 Predef
 ------
