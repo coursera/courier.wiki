@@ -47,7 +47,7 @@ Will be interpreted by Avro and Pegasus as:
 Compatibility with string keys
 ------------------------------
 
-To retain compatibility with the existing Avro and Pegasus data representation, all typed map keys will be represented as a string in data.
+To retain compatibility with the existing Avro and Pegasus data representation, all typed map keys will be represented as a string in JSON (and all other messaging protocols).
 
 Keys will be serialized to strings using `InlineStringCodec`.  For example, if a map is defined as:
 
