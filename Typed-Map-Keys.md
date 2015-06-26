@@ -79,7 +79,7 @@ Limitations
 
 Data written using the Avro and Pegasus representations of the schemas may contain arbitrary strings that might be incompatible with the generated Courier bindings since the generated Courier bindings will expect the string to contain data that can be deseriallized by `InlineStringCodec` to a specific type.
 
-While in theory this introduce as a new problem, in practice, it's has existed all along. When using string keyed maps, it is common for readers to expect the keys to be of a particular format (e.g. an int) and for them to fail if the key is not of that format.
+This is not a new problem, it has existed all along. When using string keyed maps, it is common for readers to expect the keys to be of a particular format (e.g. an int) and for them to fail or reject the data if the key is not deserializable to the expected format. The addition of the "keys" field simply formalizes this expectation that readers and writers already have and provides a uniform way of expressing the expectation.
 
 Predef
 ------
