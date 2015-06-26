@@ -92,7 +92,7 @@ This is not a new problem, it has existed all along. When using string keyed map
 Predef
 ------
 
-All possible map types for primitive types will be generated in Predef.  There are seven primitive types so in theory we will need to 49 predef maps. If we want we can be a bit selective and not generate predef maps keyed, for example, by the bytes type.  But given that the set of primitive types is well defined and unlikely to change, we may just generate all 49 and be done with it.
+All possible map types for primitive types will be generated in Predef.  There are seven primitive types so in theory we will need to generate 49 predef map classes.  Its is a bit unfortunate. If we want we can be a bit selective and not generate predef maps keyed, for example, by the bytes type.  But given that the set of primitive types is well defined and unlikely to change, we may just generate all 49 and be done with it.
 
 Validation
 ----------
