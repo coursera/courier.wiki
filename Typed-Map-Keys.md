@@ -22,7 +22,7 @@ Courier generated class:
 class IntToBooleanMap extends Map[Int, Boolean]
 ```
 
-Example JSON data
+Example JSON data:
 ```
 { "1": true, "2": false }
 ```
