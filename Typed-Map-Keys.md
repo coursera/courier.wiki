@@ -83,7 +83,7 @@ For example, even if a map is keyed by "int" a Java Pegasus generator might writ
 
 ```json
 { "newKey": "value" }
-``
+```
 
 Because it is not aware that map keys are suppose to be ints.
 
